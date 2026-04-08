@@ -1,0 +1,196 @@
+{
+  "nav": {
+    "home": "Home",
+    "standards": "Standards",
+    "aboutUs": "About us",
+    "specialities": "Our specialities",
+    "spinWin": "Spin & win",
+    "contact": "Contact"
+  },
+  "footer": {
+    "tagline": "Made with love, locally",
+    "blurb": "From Al Ain, UAE: integrated dairy, juices, poultry, and Camelait camel milk. Building our presence in Canada with premium glass packaging and trusted quality.",
+    "linksTitle": "Explore",
+    "contactTitle": "UAE headquarters",
+    "home": "Home",
+    "standards": "Standards",
+    "about": "About us",
+    "specialities": "Our specialities",
+    "export": "Export / Canada",
+    "contact": "Contact",
+    "spinWin": "Spin & win",
+    "address": "P.O. Box 15571, Al Ain, Abu Dhabi, United Arab Emirates",
+    "legal": "Marketing site for Canadian market entry. Product visuals may be conceptual; final labels follow CFIA and Health Canada rules. © Al Ain Farms."
+  },
+  "home": {
+    "heroEyebrow": "Now available in Canada",
+    "heroHeadline": "<line1>The original <gold>camel milk</gold></line1><line2>From the <gold>desert</gold></line2><line3>To <gold>your table.</gold></line3>",
+    "heroLine1": "#1",
+    "heroAccent": "camel",
+    "heroLine2": "milk.",
+    "heroLead": "Camelait by Al Ain Farms: 45 years of heritage, fresh and powdered camel milk trusted across the Middle East. Now on Canadian tables.",
+    "heroCtaPrimary": "Discover Camelait",
+    "heroCtaExport": "Partner with us",
+    "heroImageAlt": "Camelait full cream and low fat camel milk glass bottles with a fresh milk splash",
+    "stat1Value": "#1",
+    "stat1Label": "Camel milk in the UAE",
+    "stat2Value": "45+",
+    "stat2Label": "Years of heritage",
+    "stat3Value": "5X",
+    "stat3Label": "More vitamin C",
+    "stat1": "Camel milk in the UAE",
+    "stat2": "Years of heritage",
+    "stat3": "Now available",
+    "heroTitle": "The UAE's #1 camel milk has arrived in Canada",
+    "heroCollageTitle": "Premium food from <accent>Al Ain</accent>, crafted for discerning tables",
+    "heroStats": [
+      {
+        "value": "45+",
+        "label": "Years of heritage"
+      },
+      {
+        "value": "5+",
+        "label": "Farms & facilities"
+      },
+      {
+        "value": "#1",
+        "label": "Integrated dairy in the UAE"
+      }
+    ],
+    "heroImageAlts": [
+      "Camelait full cream camel milk in a 500ml glass bottle",
+      "Al Ain Farms apple juice 500ml glass bottle",
+      "Al Ain Farms orange juice 500ml glass bottle",
+      "Al Ain Farms pineapple juice 500ml glass bottle",
+      "Camelait low fat camel milk 500ml glass bottle",
+      "Al Ain Farms mango and grape juice one litre glass bottle",
+      "Camelait full cream bottle exploded product view"
+    ],
+    "heroCtaProducts": "View products",
+    "pillarsTitle": "What we stand for",
+    "pillarsEyebrow": "Four pillars",
+    "pillar1Title": "Milk products",
+    "pillar1Text": "Advanced feeding, milking, and processing: among the most modern fresh milk operations in the Middle East.",
+    "pillar2Title": "Pure nature",
+    "pillar2Text": "As the UAE’s first dairy company, we helped shape national access to safe, high quality food.",
+    "pillar3Title": "Camel milk",
+    "pillar3Text": "We honour Sheikh Zayed’s legacy as the only local dairy producing camel milk at scale, including Camelait powder and fresh formats.",
+    "pillar4Title": "Quality first",
+    "pillar4Text": "Every initiative serves the customer: better quality, higher satisfaction, continuous improvement.",
+    "pillar1IconAlt": "Illustration of milk bottles in a carrier",
+    "pillar2IconAlt": "Illustration of a glass of juice with fresh fruit",
+    "pillar3IconAlt": "Illustration of a person riding a camel",
+    "pillar4IconAlt": "Best quality guarantee seal",
+    "aboutUsEyebrow": "About us",
+    "aboutUsTitleWe": "We are",
+    "aboutUsTitleBrand": "Al Ain Farms",
+    "aboutUsBody": "Founded in 1981 by the Father of the United Arab Emirates, the late Sheikh Zayed Bin Sultan Al Nahyan, Al Ain Farms was the first dairy and poultry integrated company established in the United Arab Emirates. After more than 40 years, today we are the largest integrated dairy company in the country, running five farms under our brand: dairy, fresh juice, camel milk production, poultry, hatchery, and fresh chicken and eggs.",
+    "aboutUsVideoCaption": "Currently, we have close to 1800 camels",
+    "featuredTitle": "Our specialities",
+    "featuredEyebrow": "Freshness You Can Taste"
+  },
+  "about": {
+    "title": "Our story",
+    "eyebrow": "Since 1981",
+    "intro": "Founded in Al Ain by the late Sheikh Zayed bin Sultan Al Nahyan, Al Ain Farms was the UAE’s first integrated dairy and poultry company. Today we operate dairy, fresh juice, camel milk, poultry, hatchery, and eggs under one trusted brand.",
+    "mileTitle": "Scale today",
+    "mile1": "Largest integrated dairy company in the UAE",
+    "mile2": "Five farms and modern processing across categories",
+    "mile3": "Camelait: camel milk powder recognised at SIAL Innovation",
+    "mile4": "Awards for sustainability, glass packaging, and customer experience",
+    "canadaTitle": "Why Canada",
+    "canadaText": "Large Arab and Middle Eastern communities, demand for premium and lactose friendly options, and room for specialty camel milk position Camelait and our portfolio as a differentiated entry, starting with diaspora and ethnic retail before mainstream expansion."
+  },
+  "products": {
+    "title": "Products in glass",
+    "eyebrow": "Portfolio preview",
+    "intro": "Concept renders for the Canadian launch narrative. Replace with approved pack shots before public campaign. Juices and Camelait celebrate our UAE production and bilingual future labels (English and French).",
+    "items": {
+      "appleJuice": {
+        "name": "Apple juice",
+        "desc": "Crisp, refreshing, and naturally energizing. A classic taste made with carefully selected apples to deliver pure freshness in every sip."
+      },
+      "orangeJuice": {
+        "name": "Orange juice",
+        "desc": "Bright, zesty, and packed with natural vitality. A daily boost of freshness that awakens your senses and fuels your day."
+      },
+      "pineappleJuice": {
+        "name": "Pineapple juice",
+        "desc": "Smooth, tropical, and irresistibly refreshing. A naturally sweet escape that brings sunshine to every moment."
+      },
+      "mangoGrape": {
+        "name": "Mango & grape",
+        "desc": "A rich and vibrant blend combining sweetness and depth. Perfect for those who crave a fuller, more indulgent fruit experience."
+      },
+      "camelaitFull": {
+        "name": "Camelait full cream",
+        "desc": "Naturally nourishing and rich in essential nutrients. A premium source of energy and wellness, rooted in tradition and crafted for modern living."
+      },
+      "camelLowfat": {
+        "name": "Camel milk low fat",
+        "desc": "Light, smooth, and easy to enjoy every day. A smart, health-conscious choice that delivers the benefits of camel milk with a lighter feel."
+      }
+    }
+  },
+  "camel": {
+    "title": "Camelait camel milk",
+    "eyebrow": "Hero SKU for Canada",
+    "lead": "Camel milk is a distinct category: different protein and fat profile, often explored for wellness and lactose sensitivity conversations. Al Ain Farms is the UAE’s largest camel milk producer, with Camelait in fresh and powder formats.",
+    "pointsTitle": "Why it matters in Canada",
+    "p1": "Niche with limited direct national competition versus cow dairy leaders.",
+    "p2": "Aligns with protein, natural, and world food trends in urban centres.",
+    "p3": "Strong story for Arab Canadian and health curious segments.",
+    "p4": "Phased launch: ethnic and specialty first, then broader retail with compliant bilingual packaging.",
+    "cta": "Discuss distribution"
+  },
+  "export": {
+    "title": "Export to Canada",
+    "eyebrow": "B2B partnerships",
+    "lead": "We seek distributors, ethnic retail banners, and e commerce partners who understand cold chain, CFIA requirements, and bilingual French and English labelling for Quebec and national listings.",
+    "listTitle": "What we offer",
+    "l1": "Integrated supply from UAE farms and certified plants",
+    "l2": "Portfolio: Camelait, juices, dairy formats suited to phased listing",
+    "l3": "Marketing support: brand assets, sampling plans, community activations",
+    "l4": "Commitment to regulatory alignment before first shipment",
+    "note": "Financial figures and timelines belong in confidential data room; this site is positioning only."
+  },
+  "contact": {
+    "title": "Contact",
+    "eyebrow": "Canada interest",
+    "lead": "For export, media, or partnership questions, write to our customer care team or use the form to open an email.",
+    "name": "Name",
+    "email": "Email",
+    "company": "Company",
+    "message": "Message",
+    "submit": "Send by email",
+    "hint": "Opens your email app addressed to customercare@alainfarms.com"
+  },
+  "spin": {
+    "title": "Spin & win wheel",
+    "subtitle": "Scan 8 Al Ain Farms products to unlock your chance to spin the wheel and win.",
+    "spinButton": "Spin the wheel",
+    "spinning": "Spinning…",
+    "youWon": "You won",
+    "prizesTitle": "Possible prizes",
+    "discoverPrizes": "Discover the prizes",
+    "prizesImageAlt": "Eight prizes you can win: trip to the UAE, iPhone, Apple Watch, branded cap, one year of products, T-shirts, discount, and voucher.",
+    "spinLabel": "SPIN",
+    "closeToast": "Close",
+    "congratulations": "Congratulations!",
+    "greeting": "Hello {name},",
+    "demoName": "Renata",
+    "scannedLabel": "You've scanned {count} products.",
+    "scanCta": "Scan my products",
+    "scanDemoHint": "Demo only: connect QR or POS later to update progress.",
+    "prizes": [
+      "Trip to the United Arab Emirates",
+      "iPhone 17",
+      "Apple Watch",
+      "Branded cap",
+      "1 year of Al Ain Farms products",
+      "Branded T-shirts",
+      "10% off your next purchase",
+      "Buy 1 get 2 free voucher"
+    ]
+  }
+}

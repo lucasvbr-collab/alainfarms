@@ -1,0 +1,462 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
+
+type RippleParams = {
+  blueish: number;
+  scale: number;
+  illumination: number;
+  surfaceDistortion: number;
+  waterDistortion: number;
+};
+
+export type WaterRippleImageProps = Partial<RippleParams> & {
+  src: string;
+  alt: string;
+  className?: string;
+  /** Chamado quando WebGL ou o carregamento da textura falham (ex.: para voltar a next/image no pai). */
+  onUnavailable?: (reason: string, detail?: string) => void;
+};
+
+const VERT = `
+precision mediump float;
+varying vec2 vUv;
+attribute vec2 a_position;
+void main() {
+  vUv = .5 * (a_position + 1.);
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}
+`;
+
+const FRAG = `
+precision mediump float;
+
+varying vec2 vUv;
+uniform sampler2D u_image_texture;
+uniform float u_time;
+uniform float u_ratio;
+uniform float u_img_ratio;
+uniform float u_blueish;
+uniform float u_scale;
+uniform float u_illumination;
+uniform float u_surface_distortion;
+uniform float u_water_distortion;
+
+vec3 mod289(vec3 x) { return x - floor(x * (1. / 289.)) * 289.; }
+vec2 mod289(vec2 x) { return x - floor(x * (1. / 289.)) * 289.; }
+vec3 permute(vec3 x) { return mod289(((x*34.)+1.)*x); }
+float snoise(vec2 v) {
+  const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+  vec2 i = floor(v + dot(v, C.yy));
+  vec2 x0 = v - i + dot(i, C.xx);
+  vec2 i1;
+  i1 = (x0.x > x0.y) ? vec2(1., 0.) : vec2(0., 1.);
+  vec4 x12 = x0.xyxy + C.xxzz;
+  x12.xy -= i1;
+  i = mod289(i);
+  vec3 p = permute(permute(i.y + vec3(0., i1.y, 1.)) + i.x + vec3(0., i1.x, 1.));
+  vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.);
+  m = m*m;
+  m = m*m;
+  vec3 x = 2. * fract(p * C.www) - 1.;
+  vec3 h = abs(x) - 0.5;
+  vec3 ox = floor(x + 0.5);
+  vec3 a0 = x - ox;
+  m *= 1.79284291400159 - 0.85373472095314 * (a0*a0 + h*h);
+  vec3 g;
+  g.x = a0.x * x0.x + h.x * x0.y;
+  g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+  return 130. * dot(m, g);
+}
+
+mat2 rotate2D(float r) {
+  return mat2(cos(r), sin(r), -sin(r), cos(r));
+}
+
+float surface_noise(vec2 uv, float t, float scale) {
+  vec2 n = vec2(.1);
+  vec2 N = vec2(.1);
+  mat2 m = rotate2D(.5);
+  for (int j = 0; j < 10; j++) {
+    uv *= m;
+    n *= m;
+    vec2 q = uv * scale + float(j) + n + (.5 + .5 * float(j)) * (mod(float(j), 2.) - 1.) * t;
+    n += sin(q);
+    N += cos(q) / scale;
+    scale *= 1.2;
+  }
+  return (N.x + N.y + .1);
+}
+
+void main() {
+  vec2 uv = vUv;
+  uv.y = 1. - uv.y;
+  uv.x *= u_ratio;
+
+  float t = .002 * u_time;
+  vec3 color = vec3(0.);
+  float opacity = 0.;
+
+  float outer_noise = snoise((.3 + .1 * sin(t)) * uv + vec2(0., .2 * t));
+  vec2 surface_noise_uv = 2. * uv + (outer_noise * .2);
+
+  float surf = surface_noise(surface_noise_uv, t, u_scale);
+  surf *= pow(uv.y, .3);
+  surf = pow(surf, 2.);
+
+  vec2 img_uv = vUv;
+  img_uv -= .5;
+  if (u_ratio > u_img_ratio) {
+    img_uv.x = img_uv.x * u_ratio / u_img_ratio;
+  } else {
+    img_uv.y = img_uv.y * u_img_ratio / u_ratio;
+  }
+  float scale_factor = 1.4;
+  img_uv *= scale_factor;
+  img_uv += .5;
+  img_uv.y = 1. - img_uv.y;
+
+  img_uv += (u_water_distortion * outer_noise);
+  img_uv += (u_surface_distortion * surf);
+
+  vec4 img = texture2D(u_image_texture, img_uv);
+  img *= (1. + u_illumination * surf);
+
+  color += img.rgb;
+  color += u_illumination * vec3(1. - u_blueish, 1., 1.) * surf;
+  opacity += img.a;
+
+  float edge_width = .02;
+  float edge_alpha = smoothstep(0., edge_width, img_uv.x) * smoothstep(1., 1. - edge_width, img_uv.x);
+  edge_alpha *= smoothstep(0., edge_width, img_uv.y) * smoothstep(1., 1. - edge_width, img_uv.y);
+  color *= edge_alpha;
+  opacity *= edge_alpha;
+
+  gl_FragColor = vec4(color, opacity);
+}
+`;
+
+function compileShader(gl: WebGLRenderingContext, src: string, type: number) {
+  const sh = gl.createShader(type);
+  if (!sh) throw new Error("createShader failed");
+  gl.shaderSource(sh, src);
+  gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+    const info = gl.getShaderInfoLog(sh);
+    gl.deleteShader(sh);
+    throw new Error(`Shader compile error: ${info || "unknown"}`);
+  }
+  return sh;
+}
+
+function createProgram(gl: WebGLRenderingContext, vs: string, fs: string) {
+  const v = compileShader(gl, vs, gl.VERTEX_SHADER);
+  const f = compileShader(gl, fs, gl.FRAGMENT_SHADER);
+  const prog = gl.createProgram();
+  if (!prog) throw new Error("createProgram failed");
+  gl.attachShader(prog, v);
+  gl.attachShader(prog, f);
+  gl.linkProgram(prog);
+  gl.deleteShader(v);
+  gl.deleteShader(f);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    const info = gl.getProgramInfoLog(prog);
+    gl.deleteProgram(prog);
+    throw new Error(`Program link error: ${info || "unknown"}`);
+  }
+  return prog;
+}
+
+export function WaterRippleImage({
+  blueish = 0.35,
+  scale = 7,
+  illumination = 0.08,
+  surfaceDistortion = 0.028,
+  waterDistortion = 0.014,
+  src,
+  alt,
+  className,
+  onUnavailable,
+}: WaterRippleImageProps) {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const glRef = useRef<WebGLRenderingContext | null>(null);
+  const programRef = useRef<WebGLProgram | null>(null);
+  const uniformsRef = useRef<Record<string, WebGLUniformLocation | null>>({});
+  const texRef = useRef<WebGLTexture | null>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const animRef = useRef<number | null>(null);
+  const paramsRef = useRef<RippleParams>({
+    blueish,
+    scale,
+    illumination,
+    surfaceDistortion,
+    waterDistortion,
+  });
+  const srcRef = useRef(src);
+  const [aspectStr, setAspectStr] = useState("4 / 5");
+  const [useFallback, setUseFallback] = useState(false);
+  const [textureReady, setTextureReady] = useState(false);
+  const onUnavailableRef = useRef(onUnavailable);
+  onUnavailableRef.current = onUnavailable;
+
+  const setFallback = (reason: string, detail?: string) => {
+    if (process.env.NODE_ENV === "development") {
+      console.warn("[WaterRippleImage] fallback:", reason, detail ?? "");
+    }
+    setUseFallback(true);
+    onUnavailableRef.current?.(reason, detail);
+  };
+
+  paramsRef.current = {
+    blueish,
+    scale,
+    illumination,
+    surfaceDistortion,
+    waterDistortion,
+  };
+  srcRef.current = src;
+
+  const dpr =
+    typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+
+  const pushUniforms = (gl: WebGLRenderingContext) => {
+    const u = uniformsRef.current;
+    const p = paramsRef.current;
+    if (u.u_blueish) gl.uniform1f(u.u_blueish, p.blueish);
+    if (u.u_scale) gl.uniform1f(u.u_scale, p.scale);
+    if (u.u_illumination) gl.uniform1f(u.u_illumination, p.illumination);
+    if (u.u_surface_distortion)
+      gl.uniform1f(u.u_surface_distortion, p.surfaceDistortion);
+    if (u.u_water_distortion)
+      gl.uniform1f(u.u_water_distortion, p.waterDistortion);
+  };
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const canvas = canvasRef.current;
+    if (!wrap || !canvas) return;
+
+    let cancelled = false;
+    let loopRunning = false;
+    let loadGeneration = 0;
+
+    const gl =
+      canvas.getContext("webgl", { alpha: true, antialias: true }) ||
+      (canvas.getContext("experimental-webgl") as WebGLRenderingContext | null);
+
+    if (!gl) {
+      setFallback("no-webgl-context");
+      return;
+    }
+
+    try {
+      const program = createProgram(gl, VERT, FRAG);
+      programRef.current = program;
+      gl.useProgram(program);
+
+      const uniformCount = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+      for (let i = 0; i < uniformCount; i++) {
+        const info = gl.getActiveUniform(program, i);
+        if (!info) continue;
+        uniformsRef.current[info.name] = gl.getUniformLocation(program, info.name);
+      }
+
+      const vertices = new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]);
+      const vbo = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+      const posLoc = gl.getAttribLocation(program, "a_position");
+      gl.enableVertexAttribArray(posLoc);
+      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+      gl.disable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+      glRef.current = gl;
+    } catch (e) {
+      const detail = e instanceof Error ? e.message : String(e);
+      setFallback("program-init-error", detail);
+      return;
+    }
+
+    const g = glRef.current!;
+
+    const setTextureFromImage = (image: HTMLImageElement) => {
+      if (texRef.current) g.deleteTexture(texRef.current);
+      const texture = g.createTexture();
+      if (!texture) throw new Error("createTexture failed");
+      texRef.current = texture;
+      g.activeTexture(g.TEXTURE0);
+      g.bindTexture(g.TEXTURE_2D, texture);
+      g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, 0);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+      g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, image);
+
+      const u = uniformsRef.current;
+      if (u.u_image_texture) g.uniform1i(u.u_image_texture, 0);
+
+      if (!canvas) return;
+      const imgRatio = image.naturalWidth / image.naturalHeight;
+      if (u.u_ratio) g.uniform1f(u.u_ratio, canvas.width / canvas.height);
+      if (u.u_img_ratio) g.uniform1f(u.u_img_ratio, imgRatio);
+
+      setAspectStr(`${image.naturalWidth} / ${image.naturalHeight}`);
+    };
+
+    const resolveAssetUrl = (srcUrl: string) => {
+      if (/^https?:\/\//i.test(srcUrl)) return srcUrl;
+      if (srcUrl.startsWith("/") && typeof window !== "undefined") {
+        return `${window.location.origin}${srcUrl}`;
+      }
+      return srcUrl;
+    };
+
+    const loadImageToGl = (srcUrl: string) =>
+      new Promise<void>((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          imgRef.current = img;
+          try {
+            setTextureFromImage(img);
+            setTextureReady(true);
+            resolve();
+          } catch (e) {
+            reject(e);
+          }
+        };
+        img.onerror = () => reject(new Error("Image load failed"));
+        img.src = resolveAssetUrl(srcUrl);
+      });
+
+    const resizeCanvas = () => {
+      if (!canvas || !wrap) return;
+      const w = Math.max(8, Math.floor(wrap.clientWidth * dpr));
+      const h = Math.max(8, Math.floor(wrap.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      g.viewport(0, 0, canvas.width, canvas.height);
+      const u = uniformsRef.current;
+      if (u.u_ratio) g.uniform1f(u.u_ratio, canvas.width / canvas.height);
+      if (imgRef.current && u.u_img_ratio) {
+        const r =
+          imgRef.current.naturalWidth / imgRef.current.naturalHeight;
+        g.uniform1f(u.u_img_ratio, r);
+      }
+    };
+
+    const startLoop = () => {
+      if (loopRunning || cancelled) return;
+      loopRunning = true;
+      const tick = () => {
+        if (cancelled || !glRef.current) return;
+        const gg = glRef.current;
+        const u = uniformsRef.current;
+        gg.clearColor(0, 0, 0, 0);
+        gg.clear(gg.COLOR_BUFFER_BIT);
+        pushUniforms(gg);
+        if (u.u_time) gg.uniform1f(u.u_time, performance.now());
+        gg.drawArrays(gg.TRIANGLE_STRIP, 0, 4);
+        animRef.current = requestAnimationFrame(tick);
+      };
+      animRef.current = requestAnimationFrame(tick);
+    };
+
+    const scheduleLoad = () => {
+      if (cancelled) return;
+      resizeCanvas();
+      if (wrap.clientWidth < 8 || wrap.clientHeight < 8) return;
+
+      const gen = ++loadGeneration;
+      const url = srcRef.current;
+      loadImageToGl(url)
+        .then(() => {
+          if (cancelled || gen !== loadGeneration) return;
+          resizeCanvas();
+          pushUniforms(g);
+          startLoop();
+        })
+        .catch((err) => {
+          if (!cancelled && gen === loadGeneration) {
+            const detail =
+              err instanceof Error ? err.message : String(err ?? "unknown");
+            setFallback("texture-load-failed", detail);
+          }
+        });
+    };
+
+    const ro = new ResizeObserver(() => {
+      if (cancelled) return;
+      resizeCanvas();
+      if (imgRef.current) {
+        const u = uniformsRef.current;
+        if (u.u_ratio && canvas)
+          g.uniform1f(u.u_ratio, canvas.width / canvas.height);
+      } else {
+        scheduleLoad();
+      }
+    });
+    ro.observe(wrap);
+
+    scheduleLoad();
+
+    return () => {
+      cancelled = true;
+      loopRunning = false;
+      ro.disconnect();
+      if (animRef.current != null) cancelAnimationFrame(animRef.current);
+      animRef.current = null;
+      if (texRef.current) g.deleteTexture(texRef.current);
+      texRef.current = null;
+      imgRef.current = null;
+      g.useProgram(null);
+      if (programRef.current) g.deleteProgram(programRef.current);
+      programRef.current = null;
+      glRef.current = null;
+      uniformsRef.current = {};
+      setTextureReady(false);
+    };
+  }, [src, dpr]);
+
+  const fallbackImg = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={alt}
+      className={cn(
+        "h-auto max-w-full object-contain drop-shadow-[0_36px_80px_rgba(0,0,0,0.5)]",
+        className,
+      )}
+    />
+  );
+
+  if (useFallback) {
+    return fallbackImg;
+  }
+
+  return (
+    <div
+      ref={wrapRef}
+      className={cn(
+        "relative mx-auto w-full max-w-full shrink-0",
+        className,
+      )}
+      style={{ aspectRatio: aspectStr }}
+    >
+      <canvas
+        ref={canvasRef}
+        aria-hidden
+        className="pointer-events-none absolute inset-0 block h-full w-full"
+      />
+      {!textureReady ? <span className="sr-only">{alt}</span> : null}
+    </div>
+  );
+}

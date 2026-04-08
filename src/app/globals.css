@@ -3,19 +3,41 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-navy: #1e396c;
+  --color-red: #dd2227;
+  --color-gold: #c9a84c;
+  --color-cream: #faf8f5;
+  --color-ink: #1a1f2e;
+  --color-muted: #5c6478;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-ink);
+  background: #ffffff;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Flutuação contínua do produto no hero (CSS evita falhas do loop repeat do Framer). */
+@keyframes hero-product-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(0.45deg);
+  }
+}
+
+.hero-product-float {
+  transform-origin: 50% 60%;
+  animation: hero-product-float 4s ease-in-out infinite;
 }

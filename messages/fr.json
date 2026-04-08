@@ -1,0 +1,196 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "standards": "Standards",
+    "aboutUs": "À propos",
+    "specialities": "Nos spécialités",
+    "spinWin": "Roue & cadeaux",
+    "contact": "Contact"
+  },
+  "footer": {
+    "tagline": "Fait avec amour, localement",
+    "blurb": "Depuis Al Ain, Émirats : laiterie intégrée, jus, volaille et lait de chamelle Camelait. Développement au Canada avec flacons premium en verre.",
+    "linksTitle": "Navigation",
+    "contactTitle": "Siège aux EAU",
+    "home": "Accueil",
+    "standards": "Standards",
+    "about": "À propos",
+    "specialities": "Nos spécialités",
+    "export": "Export / Canada",
+    "contact": "Contact",
+    "spinWin": "Roue & cadeaux",
+    "address": "P.O. Box 15571, Al Ain, Abou Dabi, Émirats arabes unis",
+    "legal": "Site de positionnement pour l’entrée au Canada. Visuels pouvant être conceptuels ; étiquettes finales conformes ACIA et Santé Canada. © Al Ain Farms."
+  },
+  "home": {
+    "heroEyebrow": "Disponible au Canada",
+    "heroHeadline": "<line1>Le <gold>lait de chamelle</gold> d’origine</line1><line2>Du <gold>désert</gold></line2><line3>À <gold>votre table.</gold></line3>",
+    "heroLine1": "N°1",
+    "heroAccent": "lait de",
+    "heroLine2": "chamelle.",
+    "heroLead": "Camelait par Al Ain Farms : 45 ans de savoir‑faire, lait de chamelle frais et en poudre. Désormais sur les tables canadiennes.",
+    "heroCtaPrimary": "Découvrir Camelait",
+    "heroCtaExport": "Devenir partenaire",
+    "heroImageAlt": "Bouteilles Camelait plein gras et léger avec éclaboussure de lait frais",
+    "stat1Value": "N°1",
+    "stat1Label": "Lait de chamelle aux EAU",
+    "stat2Value": "45+",
+    "stat2Label": "Années de savoir‑faire",
+    "stat3Value": "5X",
+    "stat3Label": "Plus de vitamine C",
+    "stat1": "Lait de chamelle aux EAU",
+    "stat2": "Années de savoir‑faire",
+    "stat3": "Disponible maintenant",
+    "heroTitle": "Le lait de chamelle N°1 des EAU est arrivé au Canada",
+    "heroCollageTitle": "Une alimentation premium d'<accent>Al Ain</accent>, pour les tables exigeantes",
+    "heroStats": [
+      {
+        "value": "45+",
+        "label": "Années de savoir-faire"
+      },
+      {
+        "value": "5+",
+        "label": "Fermes et sites"
+      },
+      {
+        "value": "N°1",
+        "label": "Laiterie intégrée aux EAU"
+      }
+    ],
+    "heroImageAlts": [
+      "Lait de chamelle Camelait plein gras, bouteille en verre 500 ml",
+      "Jus de pomme Al Ain Farms, bouteille en verre 500 ml",
+      "Jus d'orange Al Ain Farms, bouteille en verre 500 ml",
+      "Jus d'ananas Al Ain Farms, bouteille en verre 500 ml",
+      "Lait de chamelle Camelait léger, bouteille en verre 500 ml",
+      "Jus mangue et raisin Al Ain Farms, bouteille en verre 1 litre",
+      "Vue éclatée de la bouteille Camelait plein gras"
+    ],
+    "heroCtaProducts": "Voir les produits",
+    "pillarsTitle": "Nos engagements",
+    "pillarsEyebrow": "Quatre piliers",
+    "pillar1Title": "Produits laitiers",
+    "pillar1Text": "Nutrition, traite et transformation de pointe : parmi les chaînes de lait frais les plus avancées au Moyen Orient.",
+    "pillar2Title": "Nature pure",
+    "pillar2Text": "Première laiterie des EAU, nous avons contribué à sécuriser l’accès à une alimentation sûre et de qualité.",
+    "pillar3Title": "Lait de chamelle",
+    "pillar3Text": "Nous perpétuons l’héritage du cheikh Zayed en tant que seule laiterie locale à produire du lait de chamelle à grande échelle, dont la gamme Camelait.",
+    "pillar4Title": "Qualité d’abord",
+    "pillar4Text": "Chaque initiative vise le client : meilleure qualité, satisfaction durable, amélioration continue.",
+    "pillar1IconAlt": "Illustration de bouteilles de lait dans un panier",
+    "pillar2IconAlt": "Illustration d’un verre de jus avec fruits frais",
+    "pillar3IconAlt": "Illustration d’une personne sur un chameau",
+    "pillar4IconAlt": "Sceau garantie meilleure qualité",
+    "aboutUsEyebrow": "À propos",
+    "aboutUsTitleWe": "Nous sommes",
+    "aboutUsTitleBrand": "Al Ain Farms",
+    "aboutUsBody": "Fondée en 1981 par le Père des Émirats arabes unis, le feu cheikh Zayed Bin Sultan Al Nahyan, Al Ain Farms a été la première entreprise intégrée laitière et avicole des Émirats. Après plus de 40 ans, nous sommes aujourd’hui la plus grande laiterie intégrée du pays, avec cinq exploitations sous notre marque : lait, jus frais, production de lait de chamelle, volaille, couvoir, poulet frais et œufs.",
+    "aboutUsVideoCaption": "Nous comptons près de 1800 chameaux",
+    "featuredTitle": "Nos spécialités",
+    "featuredEyebrow": "Une fraîcheur à savourer"
+  },
+  "about": {
+    "title": "Notre histoire",
+    "eyebrow": "Depuis 1981",
+    "intro": "Fondée à Al Ain par le feu cheikh Zayed bin Sultan Al Nahyan, Al Ain Farms a été la première entreprise intégrée laitière et avicole des EAU. Aujourd’hui : lait, jus, lait de chamelle, volaille, couvoir et œufs sous une marque reconnue.",
+    "mileTitle": "En chiffres",
+    "mile1": "Plus grande laiterie intégrée des Émirats",
+    "mile2": "Cinq exploitations et unités modernes",
+    "mile3": "Camelait : poudre de lait de chamelle récompensée à SIAL Innovation",
+    "mile4": "Prix durabilité, verre et expérience client",
+    "canadaTitle": "Pourquoi le Canada",
+    "canadaText": "Communautés arabes et moyen orientales, demande premium et options liées au lactose, espace pour le lait de chamelle : Camelait et le portefeuille sont une entrée différenciée, d’abord diaspora et commerce ethnique puis élargissement."
+  },
+  "products": {
+    "title": "Produits en verre",
+    "eyebrow": "Aperçu du portefeuille",
+    "intro": "Rendus conceptuels pour le récit de lancement au Canada. Remplacer par packs homologués avant campagne publique. Jus et Camelait mettent en avant la production EAU et des étiquettes bilingues (anglais et français).",
+    "items": {
+      "appleJuice": {
+        "name": "Jus de pomme",
+        "desc": "Croquant, rafraîchissant et naturellement tonifiant. Un goût classique, élaboré avec des pommes soigneusement sélectionnées pour une fraîcheur pure à chaque gorgée."
+      },
+      "orangeJuice": {
+        "name": "Jus d’orange",
+        "desc": "Vif, pétillant et plein de vitalité naturelle. Un élan de fraîcheur quotidien qui éveille les sens et vous accompagne toute la journée."
+      },
+      "pineappleJuice": {
+        "name": "Jus d’ananas",
+        "desc": "Onctueux, tropical et irrésistiblement rafraîchissant. Une évasion naturellement douce qui apporte un rayon de soleil à chaque instant."
+      },
+      "mangoGrape": {
+        "name": "Mangue et raisin",
+        "desc": "Un mélange riche et généreux, entre douceur et profondeur. Idéal pour ceux qui recherchent une expérience fruitée plus intense et gourmande."
+      },
+      "camelaitFull": {
+        "name": "Camelait plein gras",
+        "desc": "Naturellement nourrissant et riche en nutriments essentiels. Une source premium d’énergie et de bien être, ancrée dans la tradition et pensée pour le quotidien actuel."
+      },
+      "camelLowfat": {
+        "name": "Lait de chamelle léger",
+        "desc": "Léger, onctueux et facile à apprécier chaque jour. Un choix équilibré qui offre les bienfaits du lait de chamelle avec une sensation plus légère."
+      }
+    }
+  },
+  "camel": {
+    "title": "Camelait lait de chamelle",
+    "eyebrow": "SKU phare pour le Canada",
+    "lead": "Le lait de chamelle est une catégorie à part : profil protéique et lipidique distinct, souvent exploré dans les conversations bien être et lactose. Al Ain Farms est le premier producteur de lait de chamelle des EAU, avec Camelait frais et en poudre.",
+    "pointsTitle": "Intérêt au Canada",
+    "p1": "Niche avec peu de concurrence nationale directe face aux géants du lait de vache.",
+    "p2": "Aligné sur protéines, naturel et cuisines du monde dans les grands centres.",
+    "p3": "Récit fort pour les Arabes canadiens et les curieux santé.",
+    "p4": "Lancement par phases : commerce ethnique et spécialisé d’abord, puis grande distribution avec emballage bilingue conforme.",
+    "cta": "Parler distribution"
+  },
+  "export": {
+    "title": "Export vers le Canada",
+    "eyebrow": "Partenariats B2B",
+    "lead": "Nous recherchons distributeurs, enseignes ethniques et partenaires e commerce maîtrisant la chaîne du froid, l’ACIA et l’étiquetage bilingue français et anglais pour le Québec et le pays.",
+    "listTitle": "Ce que nous apportons",
+    "l1": "Approvisionnement intégré depuis les fermes et usines certifiées des EAU",
+    "l2": "Portefeuille Camelait, jus et formats laitiers pour listage progressif",
+    "l3": "Support marketing : assets, échantillonnage, ancrage communautaire",
+    "l4": "Alignement réglementaire avant première expédition",
+    "note": "Chiffres et calendriers : salle de données confidentielle ; ce site est du positionnement."
+  },
+  "contact": {
+    "title": "Contact",
+    "eyebrow": "Intérêt Canada",
+    "lead": "Pour export, médias ou partenariat, écrivez au service client ou utilisez le formulaire pour ouvrir un courriel.",
+    "name": "Nom",
+    "email": "Courriel",
+    "company": "Entreprise",
+    "message": "Message",
+    "submit": "Envoyer par courriel",
+    "hint": "Ouvre votre messagerie vers customercare@alainfarms.com"
+  },
+  "spin": {
+    "title": "Roue tournez et gagnez",
+    "subtitle": "Scannez 8 produits Al Ain Farms pour débloquer votre chance de faire tourner la roue et gagner.",
+    "spinButton": "Tourner la roue",
+    "spinning": "La roue tourne…",
+    "youWon": "Vous avez gagné",
+    "prizesTitle": "Prix possibles",
+    "discoverPrizes": "Découvrez les prix",
+    "prizesImageAlt": "Huit prix à gagner : voyage aux Émirats, iPhone, Apple Watch, casquette, un an de produits, T-shirts, remise et bon d'achat.",
+    "spinLabel": "TOURNER",
+    "closeToast": "Fermer",
+    "congratulations": "Félicitations !",
+    "greeting": "Bonjour {name},",
+    "demoName": "Renata",
+    "scannedLabel": "Vous avez scanné {count} produits.",
+    "scanCta": "Scanner mes produits",
+    "scanDemoHint": "Démo : branchez QR ou caisse plus tard pour mettre à jour la progression.",
+    "prizes": [
+      "Voyage aux Émirats arabes unis",
+      "iPhone 17",
+      "Apple Watch",
+      "Casquette de la marque",
+      "1 an de produits Al Ain Farms",
+      "T-shirts de la marque",
+      "10 % sur votre prochain achat",
+      "Bon 1 acheté = 2 offerts"
+    ]
+  }
+}

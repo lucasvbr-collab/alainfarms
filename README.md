@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Al Ain Farms — site Canada (Next.js)
 
-## Getting Started
+Site marketing multilingue **English**, **Français**, **العربية** para apoio à entrada no Canadá. Identidade premium (navy `#1E396C`, vermelho `#DD2227`, dourado `#C9A84C`).
 
-First, run the development server:
+## Requisitos
+
+- Node 18+
+- npm
+
+## Comandos
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir [http://localhost:3000](http://localhost:3000) — o middleware redireciona para `/en`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Traduções
 
-## Learn More
+Ficheiros em `messages/en.json`, `messages/fr.json`, `messages/ar.json`. Chaves aninhadas (ex.: `products.items.appleJuice.name`).
 
-To learn more about Next.js, take a look at the following resources:
+## Imagens de produto (vidro / Gemini)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Com os ficheiros `Gemini_Generated_Image_*.png` em `../imagens/`, execute:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run sync-products
+```
 
-## Deploy on Vercel
+Isto copia para `public/products/*.png`. O mapeamento está em `scripts/sync-gemini-products.mjs`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Logótipo
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`public/logo.svg` é cópia de `../imagens/logo.svg`. Atualize a cópia quando o master mudar.
+
+## Compliance
+
+Texto no rodapé e em `messages/*`: mockups e claims podem ser conceptuais. **Revisão legal** obrigatória antes de campanha pública no Canadá (ACIA, Santé Canada, etiquetagem FR/EN).
+
+## Variável de ambiente (opcional)
+
+`NEXT_PUBLIC_SITE_URL=https://alainfarms.com` para metadados canónicos em produção (ajuste `src/app/[locale]/layout.tsx` se quiser ler desta variável).
