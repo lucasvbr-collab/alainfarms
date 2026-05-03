@@ -1,0 +1,48 @@
+<!--
+  CODIGO DE CONVERSAO GOOGLE ADS PARA O SITE psicologazuleide.com.br
+  ============================================================
+  Cole o BLOCO 1 logo apos a abertura da tag <head> em todas as paginas.
+  Cole o BLOCO 2 logo antes do fechamento </body> em todas as paginas.
+  Substitua AW-XXXXXXXXXX pelo seu ID de conversao do Google Ads.
+  Substitua XXXXXXXX pelo rotulo da conversao gerado dentro do Google Ads.
+
+  Onde encontrar esses dois IDs:
+  Google Ads > Ferramentas > Conversoes > Nova acao de conversao
+  > Site (clique no botao). O painel vai te mostrar o ID e o Label.
+-->
+
+
+<!-- BLOCO 1: tag global do Google (gtag.js). Vai dentro do <head> -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-XXXXXXXXXX');
+</script>
+
+
+<!-- BLOCO 2: rastreamento de cliques no WhatsApp e na ligacao. Vai antes do </body> -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var whatsappLinks = document.querySelectorAll('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+    whatsappLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-XXXXXXXXXX/XXXXXXXX',
+          'event_callback': function () { return true; }
+        });
+      });
+    });
+
+    var phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+    phoneLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-XXXXXXXXXX/XXXXXXXX',
+          'event_callback': function () { return true; }
+        });
+      });
+    });
+  });
+</script>
